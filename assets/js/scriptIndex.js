@@ -34,12 +34,15 @@ function removerFavorito(id) {
     salvarFavoritos()
 }
 function desenhaFavoritos() {
+    document.getElementById("contador-favoritos").innerHTML = favoritos.length
     const listaFavoritos =
-        document.getElementById("itens-favoritos")
-        if (!listaFavoritos) return
+        document.getElementById("lista-favoritos")
+    if (!listaFavoritos) return
+
     const produtosFavoritos = favoritos
         .map(id => produtos.find(produto => produto.id === id))
         .filter(produto => produto !== undefined)
+
     if (produtosFavoritos.length === 0) {
         listaFavoritos.innerHTML =
             '<p class="text-secondary">Você ainda não tem favoritos.</p>'
@@ -62,6 +65,8 @@ function desenhaFavoritos() {
             </button>
         </div>
     `).join("")
+
+    document.getElementById("contador-favoritos").innerHTML = favoritos.length
 }
 function escreveNaTela(produtos) {
     produtosExibidos = produtos
@@ -206,3 +211,41 @@ btnCarrinho.addEventListener("click", () => {
     desenhaCarrinho()
     desenhaFavoritos()
 })
+
+desenhaFavoritos()
+const btnFavoritos = document.getElementById("btn-favoritos")
+const favoritosLateral = document.getElementById("meus-favoritos")
+
+btnFavoritos.addEventListener("click", () => {
+    favoritosLateral.hidden = !favoritosLateral.hidden
+
+})
+function finalizarCompra() {
+    if (carrinho.length === 0) {
+        alert("O carrinho está vazio. Adicione produtos antes de finalizar a compra.");
+        return;
+    }
+    const historicoCompras = JSON.parse(localStorage.getItem("historicoCompras")) || [];
+    const compra = {
+        id: Date.now(),
+        data: new Date().toLocaleString("pt-BR"),
+        produtos: carrinho.map(item => {
+            const produtoOriginal = produtos.find(p => p.id == item.id);
+            return {
+                id: item.id,
+                nome: item.nome,
+                categoria: produtoOriginal ? produtoOriginal.categoria : "Sem categoria",
+                preco: Number(item.preco),
+                quantidade: item.quantidade
+            };
+        }),
+        total: carrinho.reduce((total, item) => {
+            return total + (Number(item.preco) * item.quantidade);
+        }, 0)
+    };
+    historicoCompras.push(compra);
+    localStorage.setItem("historicoCompras", JSON.stringify(historicoCompras));
+    alert("Compra finalizada com sucesso!");
+    limparCarrinho();
+    window.location.href = "historico.html";
+}

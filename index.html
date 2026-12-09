@@ -14,6 +14,8 @@
     <nav class="container navbar py-3">
       <a class="navbar-brand text-white fw-bold" href="index.html"><span class="brand-mark">M</span> Mercado Proz</a>
       <a id="btn-carrinho" class="btn btn-outline-light btn-sm"> Carrinho (<span id="contador-carrinho">0</span>)</a>
+      <a id="btn-favoritos" class="btn btn-outline-light btn-sm"> Favoritos (<span id="contador-favoritos">0</span>)</a>
+      <a id="btn-historico" href="historico.html" class="btn btn-outline-light btn-sm"> Historico (<span id="contador-historico">0</span>)</a>
       <a class="btn btn-outline-light btn-sm ms-auto" href="admin.html">Administrar produtos</a>
     </nav>
   </header>
@@ -34,15 +36,17 @@
 
     <aside id="meu-carrinho" hidden>
       <h2>Meu Carrinho</h2>
-        <button class="btn btn-sm btn-outline-danger" onclick="limparCarrinho()">Limpar carrinho</button>
-        <div id="itens-carrinho"></div>
-        <p>Total: <strong id="total-carrinho"></strong></p>
-        <hr>
-        <h3 class="h5 mt-3">Meus Favoritos</h3>
-        <div id="itens-favoritos"></div>
-      </aside>
+      <button class="btn btn-sm btn-outline-danger" onclick="limparCarrinho()">Limpar carrinho</button>
+      <div id="itens-carrinho"></div>
+      <p>Total: <strong id="total-carrinho"></strong></p>
+      <button class="btn btn-sm btn-outline-secondary" onclick="finalizarCompra()">Finalizar Compra</button>
+    </aside>
   </main>
 
+  <aside id="meus-favoritos" hidden>
+    <h3 class="h5 mt-3">Meus Favoritos</h3>
+    <div id="lista-favoritos"></div>
+  </aside>
 
   <footer class="container pb-4 text-center text-secondary small">Mercado Proz · Projeto de aprendizagem</footer>
   <script src="assets/js/scriptIndex.js"></script>
